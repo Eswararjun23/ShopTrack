@@ -1,0 +1,20 @@
+{
+  "name": "shoptrack",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "icons": "node scripts/generate-icons.js",
+    "build": "node scripts/generate-icons.js && node scripts/setup-assets.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "description": "ShopTrack - Speak, and your khata is written. Offline-first PWA digital ledger with Sarvam AI voice input.",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jspdf": "^2.5.2",
+    "multer": "^2.5.0"
+  }
+}

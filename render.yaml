@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: shoptrack
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_MODEL
+        value: saaras:v4
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "12"
+      - key: RATE_LIMIT_PER_DAY
+        value: "150"
+      - key: MAX_AUDIO_BYTES
+        value: "2097152"

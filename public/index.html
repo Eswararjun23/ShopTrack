@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ShopTrack</title>
+  <meta name="description" content="Speak, and your khata is written — offline-ready digital ledger for small shops in India.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a81d2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ShopTrack">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;800&family=Anek+Telugu:wght@400;600&family=Anek+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>ShopTrack</h1>
+        <p>Speak, and your khata is written</p>
+      </div>
+      <div class="header-actions">
+        <span id="offlineBadge" class="badge" hidden>Offline — typing works</span>
+        <button id="installBtn" class="sm" hidden>Install app</button>
+      </div>
+    </header>
+
+    <section aria-label="Add entry">
+      <div class="row" id="langs" role="group" aria-label="Voice language">
+        <button type="button" data-l="te-IN" aria-pressed="false">తెలుగు</button>
+        <button type="button" data-l="hi-IN" aria-pressed="false">हिन्दी</button>
+        <button type="button" data-l="en-IN" aria-pressed="true">English</button>
+      </div>
+
+      <button type="button" id="mic" class="p" aria-pressed="false" aria-label="Speak entry">
+        <span class="mic-icon" aria-hidden="true">🎤</span>
+        <span id="micLabel">Speak</span>
+      </button>
+
+      <div class="row">
+        <input id="say" type="text" aria-label="Entry" placeholder="arjun credit 500" autocomplete="off">
+        <button type="button" id="check">Check</button>
+      </div>
+
+      <div class="row" style="margin-top:8px">
+        <span id="msg" role="status" aria-live="polite">
+          <small>Try: “arjun credit 500”, “raju paid 100”, “income 1000”, “expense 500”</small>
+        </span>
+      </div>
+
+      <div class="row panel" id="form" hidden>
+        <label>Type
+          <select id="ft">
+            <option value="c">Credit given</option>
+            <option value="p">Payment received</option>
+            <option value="i">Income</option>
+            <option value="e">Expense</option>
+          </select>
+        </label>
+        <label>Name
+          <input id="fn" type="text" list="custSuggestions" autocomplete="off" placeholder="Customer name">
+          <datalist id="custSuggestions"></datalist>
+        </label>
+        <label>Amount (₹)
+          <input id="fa" type="number" min="0.01" step="any" inputmode="decimal">
+        </label>
+        <label>Date
+          <input id="fd" type="date">
+        </label>
+        <div class="row" style="width:100%">
+          <button type="button" id="ok" class="g">Save entry</button>
+          <button type="button" id="no">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Summary totals"></section>
+
+    <div class="cols">
+      <section aria-label="Customers">
+        <h2>Customers</h2>
+        <div class="row">
+          <input id="name" type="text" placeholder="Name" aria-label="Customer name" autocomplete="off">
+          <input id="phone" type="tel" placeholder="Phone" aria-label="Customer phone" inputmode="tel" autocomplete="off">
+          <button type="button" id="add" class="p">Add customer</button>
+        </div>
+        <div class="row" style="margin-top:6px"><span id="custmsg" role="status" aria-live="polite"></span></div>
+        <ul id="cust"></ul>
+      </section>
+
+      <section aria-label="Entries">
+        <h2>Entries</h2>
+        <div class="row" id="per" role="group" aria-label="Report period">
+          <button type="button" data-p="d" aria-pressed="true">Daily</button>
+          <button type="button" data-p="w" aria-pressed="false">Weekly</button>
+          <button type="button" data-p="m" aria-pressed="false">Monthly</button>
+        </div>
+        <p id="sum"></p>
+        <div class="row">
+          <button type="button" id="dl" class="p">Download PDF report</button>
+          <span id="dlmsg" role="status" aria-live="polite"></span>
+        </div>
+        <ul id="list"></ul>
+      </section>
+    </div>
+
+    <section class="backup-section" aria-label="Backup and restore">
+      <h2>Backup &amp; restore</h2>
+      <div class="row">
+        <button type="button" id="exportBtn">Download backup</button>
+        <label class="file-label" for="importFile">Restore backup</label>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div id="restoreConfirm" class="row panel" style="margin-top:10px" hidden>
+        <span id="restoreSummary"></span>
+        <button type="button" id="restoreYes" class="p">Replace data and restore</button>
+        <button type="button" id="restoreNo">Cancel</button>
+      </div>
+      <div class="row" style="margin-top:8px"><span id="bakmsg" role="status" aria-live="polite"></span></div>
+    </section>
+  </main>
+
+  <script src="/vendor/jspdf.umd.min.js"></script>
+  <script src="/js/db.js"></script>
+  <script src="/js/parser.js"></script>
+  <script src="/js/pdf.js"></script>
+  <script src="/js/voice.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
